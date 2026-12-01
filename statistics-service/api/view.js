@@ -1,4 +1,4 @@
-import { validView, optedOut, bot, countryCategory, deviceCategory } from '../lib/core.js';
+import { validView, validSlug, URLS, optedOut, bot, countryCategory, deviceCategory } from '../lib/core.js';
 import { record } from '../lib/storage.js';
 import { shouldExclude } from '../lib/ip-exclusions.js';
 import { readSettings } from '../lib/settings-store.js';
@@ -11,11 +11,14 @@ export function createHandler({write=record,settings=readSettings,exclude=should
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Access-Control-Expose-Headers','X-Solidtec-Statistics');
   if(req.method !== 'GET') return res.status(405).end();
-  const {site,page}=req.query;
+  const {site,path}=req.query;
+  // A valid allowlisted page slug decides the language; otherwise fall back to the language counter.
+  const slug=site==='solidtec'&&validSlug(path)?path:null;
+  const page=slug?URLS[slug].lang:req.query.page;
   if(validView(site,page) && !optedOut(req.headers) && !bot(req.headers)) {
     try {
       if(await exclude(req,settings)){res.setHeader('X-Solidtec-Statistics','excluded');}
-      else {await write(site,page,countryCategory(req.headers),deviceCategory(req.headers));res.setHeader('X-Solidtec-Statistics','counted');}
+      else {await write(site,page,countryCategory(req.headers),deviceCategory(req.headers),slug);res.setHeader('X-Solidtec-Statistics','counted');}
     }catch{res.setHeader('X-Solidtec-Statistics','unavailable');}
 
   }
