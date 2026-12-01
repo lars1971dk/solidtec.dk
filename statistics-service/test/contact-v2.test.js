@@ -19,22 +19,18 @@ test('customer copy is explicit and addressed only to validated user',()=>{
  assert.equal(c.replyTo,'info@solidtec.dk');
  assert.match(c.subject,/Kopi/);
 });
-test('CONSULTS retains its inbox and ignores SOLIDTEC copy flag',()=>{
- const p={...payload,site:'consults'};
- assert.equal(makeContactMessage(p,cfg).to,'info@consults.dk');
- assert.equal(makeCustomerCopy(p,cfg),null);
-});
 function mockRes(){return {statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v;return this},status(v){this.statusCode=v;return this},json(v){this.body=v;return this},end(){return this}}}
-test('API only opts into copy for solidtec and returns real delivery status',async()=>{
+test('API opts into copy for solidtec, rejects other origins and returns real delivery status',async()=>{
  const received=[];
  const handler=createHandler({ready:()=>true,reserve:async()=>true,send:async p=>{received.push(p);return {copySent:p.copy}}});
  const data={firma:payload.firma,navn:payload.navn,email:payload.email,besked:payload.besked,copy:true};
- for(const origin of ['https://solidtec.dk','https://consults.dk']){
-  const res=mockRes();
-  await handler({headers:{origin,'content-type':'application/json'},method:'POST',body:data},res);
-  assert.equal(res.statusCode,200);
- }
+ const ok=mockRes();
+ await handler({headers:{origin:'https://solidtec.dk','content-type':'application/json'},method:'POST',body:data},ok);
+ assert.equal(ok.statusCode,200);
+ const other=mockRes();
+ await handler({headers:{origin:'https://example.test','content-type':'application/json'},method:'POST',body:data},other);
+ assert.equal(other.statusCode,403);
+ assert.equal(received.length,1);
  assert.equal(received[0].copy,true);
- assert.equal(received[1].copy,false);
 });
 

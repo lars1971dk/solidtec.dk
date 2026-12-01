@@ -1,8 +1,7 @@
 import {get,put,list,del} from '@vercel/blob';
-// Separate per-site quotas prevent enquiries on one website consuming the
-// other website's allowance. Store counts only, no personal information.
+// Hourly counter for SOLIDTEC. Store counts only, no personal information.
 export async function reserveContact(site='solidtec',now=Date.now()) {
- if(!['solidtec','consults'].includes(site))throw new Error('Invalid contact site');
+ if(site!=='solidtec')throw new Error('Invalid contact site');
  const path='contact/limit/'+site+'/'+new Date(now).toISOString().slice(0,13).replaceAll(':','-')+'.json';
  for(let attempt=0;attempt<4;attempt++){
   const result=await get(path,{access:'private',useCache:false});

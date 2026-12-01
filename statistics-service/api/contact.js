@@ -1,13 +1,9 @@
 import {contactReady,sendContact} from '../lib/contact-mail.js';
 import {reserveContact} from '../lib/contact-limit.js';
 
-// Kept separate from dashboard ORIGINS: contact submissions are accepted from
-// both websites, while dashboard/login endpoints retain their original allowlist.
 export const CONTACT_SITES = new Map([
  ['https://solidtec.dk','solidtec'],
- ['https://www.solidtec.dk','solidtec'],
- ['https://consults.dk','consults'],
- ['https://www.consults.dk','consults']
+ ['https://www.solidtec.dk','solidtec']
 ]);
 const err=(res,status,message)=>res.status(status).json({ok:false,error:message});
 const clean=(value,max)=>typeof value==='string'&&value.length<=max?value.trim():null;
@@ -38,8 +34,7 @@ export function createHandler({ready=contactReady,send=sendContact,reserve=reser
    firma:clean(data.firma,120),navn:clean(data.navn,120),
    email:clean(data.email,254),tlf:clean(data.tlf||'',60),
    emne:clean(data.emne||'',100),besked:clean(data.besked,2500),
-   lang:data.lang==='en'?'en':'da',site,copy:site==='solidtec'&&data.copy===true,
-   copyToSender:site==='consults'&&data.copyToSender===true
+   lang:data.lang==='en'?'en':'da',site,copy:data.copy===true
   };
   const safeHeaderField=v=>typeof v==='string'&&!/[\r\n]/.test(v);
   if(!payload.firma||!payload.navn||!payload.besked||payload.besked.length<10||
@@ -51,7 +46,7 @@ export function createHandler({ready=contactReady,send=sendContact,reserve=reser
   try{
    if(!await reserve(site))return err(res,429,'Too many requests; try again later');
    const delivery=await send(payload);
-   return res.status(200).json(site==='consults'?{ok:true,copyRequested:payload.copyToSender,copySent:delivery?.copySent===true}:{ok:true,copySent:delivery?.copySent===true});
+   return res.status(200).json({ok:true,copySent:delivery?.copySent===true});
   }catch(error){
    console.error('Contact submission failed', {name:error?.name||'Error',code:error?.code||'unknown',command:error?.command||'unknown',responseCode:error?.responseCode||null});
    return err(res,503,'Could not send message; please contact us by phone or email');
