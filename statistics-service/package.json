@@ -6,10 +6,17 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@vercel/blob": "^2.0.0",
-    "nodemailer": "10.1.1"
+    "@vercel/blob": "^2.9.0",
+    "nodemailer": "10.6.2"
   },
   "engines": {
     "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": ">=6.29.1 <7",
+      "zod": ">=4.6.6 <5",
+      "cross-spawn": ">=7.1.0 <8"
+    }
   }
 }
