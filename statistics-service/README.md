@@ -18,9 +18,7 @@ its Supabase project, sales records, hosting lifecycle or private dashboard.
 
 
 
-The dashboard always starts with solidtec.dk. Select consults.dk
-
-to inspect that site independently; there is no combined view. Reports cover 7, 30 or 90
+The dashboard shows statistics for solidtec.dk only. Reports cover 7, 30 or 90
 
 Danish calendar days and show pageviews, today's views, daily average, countries,
 
@@ -44,7 +42,7 @@ stays in memory while viewing the dashboard; logging out clears it.
 
 The existing static image counters use fixed allowlisted categories:
 
-solidtec/da, solidtec/en, consults/da, consults/en.
+solidtec/da, solidtec/en.
 
 No changes to those website counters are required for country/device enrichment.
 
@@ -160,7 +158,7 @@ trusted current address immediately. Alternatively enter up to 50 exact IPv4/IPv
 
 addresses or CIDR networks and save. Removing a rule resumes future counting.
 
-Rules apply across solidtec.dk and consults.dk, only to this image counter; they do not block
+Rules apply to solidtec.dk, only to this image counter; they do not block
 
 websites, login, reports, or preview's independent existing activity dashboard.
 
@@ -216,7 +214,7 @@ Mail links expire after 15 minutes and can be used once; private Blob ETag write
 
 
 
-Preview counts are no longer collected or returned by this service. Existing retained preview objects are not deleted by this change and expire through the normal retention process. IP rules here apply only to solidtec.dk and consults.dk.
+Preview counts are no longer collected or returned by this service. Existing retained preview objects are not deleted by this change and expire through the normal retention process. IP rules here apply only to solidtec.dk.
 
 
 

@@ -30,7 +30,7 @@
 
 <section id="report" hidden>
 
-<div class="toolbar"><div class="field"><label for="site">Hjemmeside</label><select id="site"><option value="solidtec" selected>solidtec.dk</option><option value="consults">consults.dk</option></select></div><div class="field"><label for="days">Periode</label><select id="days"><option value="7" selected>Seneste 7 dage</option><option value="30">Seneste 30 dage</option><option value="90">Seneste 90 dage</option></select></div><div class="spacer"></div><button id="refresh" class="secondary">Opdater</button><button id="export">Eksporter CSV</button></div>
+<div class="toolbar"><input type="hidden" id="site" value="solidtec"><div class="field"><label for="days">Periode</label><select id="days"><option value="7" selected>Seneste 7 dage</option><option value="30">Seneste 30 dage</option><option value="90">Seneste 90 dage</option></select></div><div class="spacer"></div><button id="refresh" class="secondary">Opdater</button><button id="export">Eksporter CSV</button></div>
 
 <p id="updated" class="small updated"></p>
 
@@ -50,7 +50,7 @@
 
 <details id="ip-settings" class="panel" style="margin:22px 0"><summary>Ekskluder testbesøg efter IP</summary>
 
-<p>Listen gælder optællingen på solidtec.dk og consults.dk. Besøg fra adresserne bliver ikke registreret fremover. Hjemmesiderne og dashboardet er stadig tilgængelige.</p>
+<p>Listen gælder optællingen på solidtec.dk. Besøg fra adresserne bliver ikke registreret fremover. Hjemmesiderne og dashboardet er stadig tilgængelige.</p>
 
 <p id="current-ip" class="small">Henter din aktuelle IP…</p>
 
