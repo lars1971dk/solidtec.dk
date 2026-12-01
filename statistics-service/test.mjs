@@ -8,7 +8,7 @@ test('Only approved public page categories are accepted',()=>{
 });
 test('Reports contain only daily counters and correct site separation',()=>{
   const result=aggregate(['views/2026-10-12/solidtec/da/abc.json','views/2026-10-12/consults/en/def.json','views/2026-10-11/preview/home/ghi.json','views/2026-01-01/solidtec/da/old.json','views/2026-10-12/preview/upload/no.json'],7,new Date('2026-10-12T10:00:00Z'));
-  assert.deepEqual(result.sites.map(s=>s.total),[1,1]);
+  assert.deepEqual(result.sites.map(s=>s.total),[1]);
   assert.equal(result.sites[0].daily.length,7);
   assert.equal(result.sites[0].pages[0].views,1);
   assert.equal(JSON.stringify(result).includes('abc'),false);
@@ -55,7 +55,7 @@ test('Mixed historic and enriched entries preserve totals and isolate sites',()=
   assert.equal(site.geography.firstCountryDay,'2026-10-13');
   assert.equal(site.devices.find(d=>d.category==='mobile').views,1);
   assert.equal(site.countries.reduce((a,c)=>a+c.views,0),site.total);
-  assert.equal(result.sites[1].total,1);
+  assert.equal(result.sites.length,1);
   assert.equal(site.comparison.changePercent,null);
   assert.equal(parseView('views/2026-10-13/solidtec/da/dk/mobile/no.json'),null);
 });

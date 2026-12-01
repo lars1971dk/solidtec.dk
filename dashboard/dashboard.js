@@ -25,7 +25,7 @@ let key=savedSession(),data=null,busy=false;
 
 let settingsVersion=null,currentIP=null,settingsLoaded=false,settingsBusy=false;
 
-function defaultSite(){const select=$('site');for(const option of [...select.options])if(!['solidtec','consults'].includes(option.value))option.remove();select.value='solidtec';$('site-title').textContent='solidtec.dk';}
+function defaultSite(){$('site').value='solidtec';$('site-title').textContent='solidtec.dk';}
 
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 
@@ -201,9 +201,9 @@ function render(){
 
 function validate(value){
 
- if(!value||![7,30,90].includes(value.days)||!Array.isArray(value.sites)||value.sites.length!==2)return false;
+ if(!value||![7,30,90].includes(value.days)||!Array.isArray(value.sites)||value.sites.length!==1)return false;
 
- return value.sites.every(site=>['solidtec','consults'].includes(site.id)&&Number.isFinite(site.total)&&Array.isArray(site.daily)&&site.daily.length===value.days&&site.daily.every(day=>/^\d{4}-\d{2}-\d{2}$/.test(day.day)&&Number.isFinite(day.views))&&Array.isArray(site.pages));
+ return value.sites.every(site=>site.id==='solidtec'&&Number.isFinite(site.total)&&Array.isArray(site.daily)&&site.daily.length===value.days&&site.daily.every(day=>/^\d{4}-\d{2}-\d{2}$/.test(day.day)&&Number.isFinite(day.views))&&Array.isArray(site.pages));
 
 }
 
