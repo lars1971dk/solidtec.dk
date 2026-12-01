@@ -1,5 +1,8 @@
 import {contactReady,sendContact} from '../lib/contact-mail.js';
 import {reserveContact} from '../lib/contact-limit.js';
+import {recordContact} from '../lib/storage.js';
+import {shouldExclude} from '../lib/ip-exclusions.js';
+import {readSettings} from '../lib/settings-store.js';
 
 export const CONTACT_SITES = new Map([
  ['https://solidtec.dk','solidtec'],
@@ -7,7 +10,7 @@ export const CONTACT_SITES = new Map([
 ]);
 const err=(res,status,message)=>res.status(status).json({ok:false,error:message});
 const clean=(value,max)=>typeof value==='string'&&value.length<=max?value.trim():null;
-export function createHandler({ready=contactReady,send=sendContact,reserve=reserveContact}={}){
+export function createHandler({ready=contactReady,send=sendContact,reserve=reserveContact,count=recordContact,exclude=shouldExclude,settings=readSettings}={}){
  return async (req,res)=>{
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Vary','Origin');
@@ -46,6 +49,8 @@ export function createHandler({ready=contactReady,send=sendContact,reserve=reser
   try{
    if(!await reserve(site))return err(res,429,'Too many requests; try again later');
    const delivery=await send(payload);
+   // Statistics only: never blocks or fails a delivered enquiry; excluded (test) IPs are not counted.
+   try{if(!await exclude(req,settings))await count();}catch{}
    return res.status(200).json({ok:true,copySent:delivery?.copySent===true});
   }catch(error){
    console.error('Contact submission failed', {name:error?.name||'Error',code:error?.code||'unknown',command:error?.command||'unknown',responseCode:error?.responseCode||null});

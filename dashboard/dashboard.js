@@ -179,9 +179,10 @@ function render(){
 
  const change=comparison.changePercent;
 
+ const enquiries=site.enquiries||{total:0,previous:0};const enquiryRate=site.total>0?(enquiries.total/site.total*100).toLocaleString('da-DK',{maximumFractionDigits:1})+' % af sidevisninger':'Ingen sidevisninger';const enquiryLabel=enquiryRate+' · forrige periode: '+format.format(enquiries.previous);
  const comparisonLabel=change===null||change===undefined?'Ingen fuld sammenligningsperiode':(change>=0?'+':'')+change.toLocaleString('da-DK',{maximumFractionDigits:1})+' % mod forrige periode';
 
- $('cards').replaceChildren(kpi('Sidevisninger',format.format(site.total),comparisonLabel),kpi('I dag',format.format(site.today??site.daily.at(-1).views),date(data.today||site.daily.at(-1).day)),kpi('Gennemsnit pr. dag',(site.total/data.days).toLocaleString('da-DK',{maximumFractionDigits:1}),'I den valgte periode'),kpi('Lande',format.format(countries.length),countries.length?'Flest visninger: '+countryName(countries[0].code):'Afventer landedata'));
+ $('cards').replaceChildren(kpi('Sidevisninger',format.format(site.total),comparisonLabel),kpi('I dag',format.format(site.today??site.daily.at(-1).views),date(data.today||site.daily.at(-1).day)),kpi('Gennemsnit pr. dag',(site.total/data.days).toLocaleString('da-DK',{maximumFractionDigits:1}),'I den valgte periode'),kpi('Henvendelser',format.format(enquiries.total),enquiryLabel));
 
  $('chart-subtitle').textContent=site.name+' · '+date(site.daily[0].day)+' – '+date(site.daily.at(-1).day);
 
@@ -191,6 +192,7 @@ function render(){
 
  $('pages').replaceChildren();
 
+ $('urls').replaceChildren();for(const entry of (site.urls||[]).filter(u=>u.views>0)){const row=element('tr');row.append(element('td',entry.path),element('td',percent(entry.views,site.total)),element('td',format.format(entry.views)));$('urls').append(row);}
  for(const page of site.pages){const row=element('tr');row.append(element('td',pageNames[page.page]||page.page),element('td',percent(page.views,site.total)),element('td',format.format(page.views)));$('pages').append(row);}
 
  $('updated').textContent='Opdateret '+new Date(data.generatedAt).toLocaleString('da-DK')+' · Dansk tid';
@@ -245,6 +247,8 @@ function exportCSV(){
 
  for(const entry of site.pages)rows.push([site.name,'Side',pageNames[entry.page]||entry.page,entry.views]);
 
+ for(const entry of site.urls||[])rows.push([site.name,'URL',entry.path,entry.views]);
+ for(const entry of site.enquiries?.daily||[])rows.push([site.name,'Henvendelser pr. dag',entry.day,entry.count]);
  for(const entry of site.countries||[])rows.push([site.name,'Land',countryName(entry.code),entry.views]);
 
  for(const entry of site.devices||[])rows.push([site.name,'Enhed',deviceNames[entry.category]||'Ukendt',entry.views]);
