@@ -5,8 +5,35 @@
 <link rel="canonical" href="https://solidtec.dk/viden/siemens-s7-opgradering/">
 <meta property="og:type" content="article"><meta property="og:title" content="Opgradering af Siemens S7 og TIA Portal – tjekliste"><meta property="og:url" content="https://solidtec.dk/viden/siemens-s7-opgradering/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Opgradering af Siemens S7 og TIA Portal – tjekliste","inLanguage":"da","author":{"@type":"Organization","name":"SOLIDTEC ApS"},"publisher":{"@type":"Organization","name":"SOLIDTEC ApS"},"mainEntityOfPage":"https://solidtec.dk/viden/siemens-s7-opgradering/"}</script>
-<style>:root{font-family:Inter,Arial,sans-serif;color:#0d0e10;background:#f4f5f6}body{margin:0;line-height:1.72}header{background:#0b3533;color:white}nav,main,footer>div{max-width:900px;margin:auto;padding:22px}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}nav a{color:white;text-decoration:none}main{padding-top:40px;padding-bottom:70px}h1{font-size:clamp(32px,5vw,48px);line-height:1.2}h2{margin-top:38px;line-height:1.25}a{color:#14655f}.lead{font-size:19px;color:#34464a}.note{background:#e3eeec;padding:18px 22px;border-left:4px solid #14655f}.cta{display:inline-block;background:#14655f;color:white;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700}footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}nav a,footer a,.contact a{display:inline-block;padding:9px 0;min-height:44px}footer a{min-height:0;padding:12px 0}.contact p:first-of-type+p a{margin-right:4px}</style></head>
-<body><header><nav><a href="/"><strong>SOLIDTEC</strong></a><a href="/siemens-tia-portal/">Siemens TIA Portal</a><a href="/#kontakt">Kontakt</a></nav></header>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{font-family:Inter,Arial,sans-serif;color:#0d0e10;background:#f4f5f6}body{margin:0;line-height:1.72}main,footer>div{max-width:900px;margin:auto;padding:22px}main{padding-top:40px;padding-bottom:70px}h1{font-size:clamp(32px,5vw,48px);line-height:1.2}h2{margin-top:38px;line-height:1.25}a{color:#14655f}.lead{font-size:19px;color:#34464a}.note{background:#e3eeec;padding:18px 22px;border-left:4px solid #14655f}.cta{display:inline-block;background:#14655f;color:white;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700}footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}footer a,.contact a{display:inline-block;padding:9px 0;min-height:44px}footer a{min-height:0;padding:12px 0}.contact p:first-of-type+p a{margin-right:4px}</style><link rel="stylesheet" href="/assets/site-header.css?v=1">
+<script src="/assets/site-header.js?v=1" defer></script>
+</head>
+<body><header class="site-header">
+  <div class="sh-wrap">
+    <a class="sh-brand" href="/" aria-label="SOLIDTEC Automation Services, forside">
+      <img class="sh-logo" src="/assets/logo.png" width="396" height="92" alt="SOLIDTEC Automation Services">
+    </a>
+    <button class="sh-menu-btn" type="button" aria-expanded="false" aria-controls="sh-panel">Menu</button>
+    <div class="sh-panel" id="sh-panel">
+      <nav class="sh-main" aria-label="Hovedmenu">
+        <ul>
+          <li><a href="/#ydelser">Ydelser</a></li>
+          <li><a href="/#arbejde">Vores arbejde</a></li>
+          <li><a href="/#metode">Processen</a></li>
+          <li><a href="/#om">Om os</a></li>
+        </ul>
+      </nav>
+      <div class="sh-actions">
+        <div class="sh-lang" aria-label="Sprog"><a href="/viden/siemens-s7-opgradering/" class="on" aria-current="true" lang="da">DA</a><span>|</span><a href="/en/" lang="en" hreflang="en">EN</a></div>
+        <a class="sh-phone" href="tel:+4570273700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg> +45 70 27 37 00</a>
+        <a class="sh-cta" href="/#kontakt">Book en konsultation</a>
+      </div>
+    </div>
+  </div>
+</header>
 <main><p>Faglig guide · Siemens automation</p><h1>Opgradering af Siemens S7 og TIA Portal: hvad skal afklares først?</h1>
 <p class="lead">En softwareopgradering kan være nødvendig for at vedligeholde eller modernisere et anlæg, men den skal planlægges ud fra det eksisterende system – ikke alene ud fra versionsnummeret.</p>
 <div class="note"><strong>Vigtigt:</strong> Alle ændringer på produktionsanlæg kræver relevant backup, risikovurdering og godkendt test. Sikkerhedsfunktioner, eksisterende valideringskrav og driftsprocedurer skal altid respekteres.</div>
