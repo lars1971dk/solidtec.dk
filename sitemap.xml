@@ -1,18 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://solidtec.dk/</loc></url>
-  <url><loc>https://solidtec.dk/en/</loc></url>
-  <url><loc>https://solidtec.dk/plc-programmering/</loc></url>
-  <url><loc>https://solidtec.dk/hmi-scada/</loc></url>
-  <url><loc>https://solidtec.dk/siemens-tia-portal/</loc></url>
-  <url><loc>https://solidtec.dk/fejlfinding-plc/</loc></url>
-  <url><loc>https://solidtec.dk/freelance-plc-programmoer/</loc></url>
-  <url><loc>https://solidtec.dk/en/freelance-plc-programmer/</loc></url>
-  <url><loc>https://solidtec.dk/beckhoff-twincat/</loc></url>
-  <url><loc>https://solidtec.dk/en/beckhoff-twincat/</loc></url>
-  <url><loc>https://solidtec.dk/viden/plc-fejlfinding-guide/</loc></url>
-  <url><loc>https://solidtec.dk/viden/siemens-s7-opgradering/</loc></url>
-  <url><loc>https://solidtec.dk/viden/wincc-hmi-modernisering/</loc></url>
-  <url><loc>https://solidtec.dk/softwareudvikling/</loc></url>
-  <url><loc>https://solidtec.dk/viden/skraeddersyet-produktionssoftware/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://solidtec.dk/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/plc-programmering/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/hmi-scada/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/siemens-tia-portal/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/fejlfinding-plc/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/freelance-plc-programmoer/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/freelance-plc-programmoer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/freelance-plc-programmer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/freelance-plc-programmoer/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/en/freelance-plc-programmer/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/freelance-plc-programmoer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/freelance-plc-programmer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/freelance-plc-programmoer/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/beckhoff-twincat/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/beckhoff-twincat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/beckhoff-twincat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/beckhoff-twincat/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/en/beckhoff-twincat/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://solidtec.dk/beckhoff-twincat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solidtec.dk/en/beckhoff-twincat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://solidtec.dk/beckhoff-twincat/"/>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/viden/plc-fejlfinding-guide/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/viden/siemens-s7-opgradering/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/viden/wincc-hmi-modernisering/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/softwareudvikling/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://solidtec.dk/viden/skraeddersyet-produktionssoftware/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
 </urlset>
