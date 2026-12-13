@@ -64,9 +64,8 @@ footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}footer a,.contact a{
 <p><span class="tag">Excel-import</span><span class="tag">SQL Server</span><span class="tag">Beckhoff ADS</span><span class="tag">Jobkø</span></p>
 <p>OrderHandler overvåger mappen Orders_In og importerer ordrefiler (.xlsx, .xls, .xlsm og .xlsb) til produktionsdatabasen. Hver ordrelinje valideres mod otte faste kolonner: materialenummer, ordre, materialebeskrivelse, startdato, antal, enhed, sekvensnummer og komponentantal. Ugyldige filer kopieres til en fejlmappe sammen med en fejlbeskrivelse, mens gyldige ordrer oprettes som én databasepost pr. stk.</p>
 <p>Programmet sikrer, at identisk filindhold kun importeres én gang pr. database, også efter genstart og omdøbning. Under <em>Produktionsjob</em> afvikles job i ankomstrækkefølge, og et job med fejl holder køen tilbage. <em>Statistik</em> kan eksporteres til Excel. I Setup kan både SQL-forbindelsen og ADS-forbindelsen til PLC'en testes, herunder PLC-variabler og joboverdragelse, uden at programmet skriver til styringen.</p>
-<div class="shots">
+<div class="shots one">
 <figure><a href="img/orderhandler-produktionsjob.webp"><img src="img/orderhandler-produktionsjob.webp" width="1600" height="907" alt="OrderHandler: fanen Produktionsjob med aktive og afsluttede job, afviklingstid og programstatus for de øvrige handlere" loading="lazy" decoding="async"></a><figcaption>Produktionsjob med afsluttede job og afviklingstid. Kundedata er sløret.</figcaption></figure>
-<figure><a href="img/orderhandler-om.webp"><img src="img/orderhandler-om.webp" width="1600" height="890" alt="OrderHandler: fanen Om med beskrivelse af brug, inputformat og fejlhåndtering" loading="lazy" decoding="async"></a><figcaption>Indbygget beskrivelse af inputformat og fejlhåndtering.</figcaption></figure>
 </div>
 </section>
 
@@ -80,9 +79,8 @@ footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}footer a,.contact a{
 <tr><td>Geometrilag</td><td>DXF (konturer) og RAMME (arbejdsområde)</td></tr>
 <tr><td>Output</td><td>G-code i maskinformat, gemt som .NC</td></tr>
 </tbody></table>
-<div class="shots">
+<div class="shots one">
 <figure><a href="img/gcodehandler-status.webp"><img src="img/gcodehandler-status.webp" width="1173" height="689" alt="GCodeHandler: statusfanen med tællere for indkommende, afventende, behandlede og fejlede filer samt aktivitetslog" loading="lazy" decoding="async"></a><figcaption>Status med tællere og live aktivitetslog.</figcaption></figure>
-<figure><a href="img/gcodehandler-om.webp"><img src="img/gcodehandler-om.webp" width="1166" height="708" alt="GCodeHandler: fanen Om med krav til DXF-input" loading="lazy" decoding="async"></a><figcaption>Krav til DXF-input fremgår direkte i programmet.</figcaption></figure>
 </div>
 </section>
 
@@ -97,9 +95,8 @@ footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}footer a,.contact a{
 <tr><td>Strimmelbredde</td><td>203,2 mm, fra venstre mod højre</td></tr>
 <tr><td>1-bit-konvertering</td><td>Floyd–Steinberg-dithering med fast tærskel</td></tr>
 </tbody></table>
-<div class="shots">
+<div class="shots one">
 <figure><a href="img/hsahandler-status.webp"><img src="img/hsahandler-status.webp" width="1170" height="683" alt="HSAHandler: statusfanen med tællere og aktivitetslog" loading="lazy" decoding="async"></a><figcaption>Status med oprydning af behandlede filer.</figcaption></figure>
-<figure><a href="img/hsahandler-om.webp"><img src="img/hsahandler-om.webp" width="1600" height="901" alt="HSAHandler: fanen Om med krav til indgående dokument og output" loading="lazy" decoding="async"></a><figcaption>Krav til PDF-input og specifikation af output.</figcaption></figure>
 </div>
 </section>
 
