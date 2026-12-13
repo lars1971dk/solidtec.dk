@@ -18,6 +18,8 @@ export const URLS = {
 export const validSlug = slug => typeof slug === 'string' && Object.hasOwn(URLS, slug);
 export const legacySlug = page => page === 'en' ? 'home-en' : 'home-da';
 export const ORIGINS = new Set(['https://solidtec.dk', 'https://www.solidtec.dk']);
+export const SOURCES = ['search','direct','linkedin','internal','other'];
+export function validSource(s) { return typeof s === 'string' && SOURCES.includes(s); }
 export function validView(site, page) { return !!PAGES[site]?.includes(page); }
 export function optedOut(headers) { return headers.dnt === '1' || headers['sec-gpc'] === '1'; }
 export function bot(headers) { return /bot|crawler|spider|headless|preview|facebookexternalhit/i.test(headers['user-agent'] || ''); }
@@ -52,12 +54,12 @@ export function deviceCategory(headers) {
   return 'unknown';
 }
 export function parseView(path) {
-  const match = /^views\/(\d{4}-\d{2}-\d{2})\/(solidtec)\/(da|en|home)\/(?:(\w{2})\/(desktop|mobile|tablet|unknown)\/(?:([a-z0-9-]+)\/)?)?[a-z0-9-]+\.json$/.exec(path);
+  const match = /^views\/(\d{4}-\d{2}-\d{2})\/(solidtec)\/(da|en|home)\/(?:(\w{2})\/(desktop|mobile|tablet|unknown)\/(?:(?!s-)([a-z0-9-]+)\/)?(?:s-([a-z]+)\/)?)?[a-z0-9-]+\.json$/.exec(path);
   if (!match) return null;
-  const [,day,site,page,country,device,slugPart] = match;
+  const [,day,site,page,country,device,slugPart,srcPart] = match;
   if (!validView(site,page) || (country && !/^[A-Z]{2}$/.test(country))) return null;
   const slug = validSlug(slugPart) && URLS[slugPart].lang === page ? slugPart : legacySlug(page);
-  return {day,site,page,slug,country:country || 'ZZ',device:device || 'unknown',legacy:!country};
+  return {day,site,page,slug,country:country || 'ZZ',device:device || 'unknown',source:validSource(srcPart)?srcPart:'unknown',legacy:!country};
 }
 export function contactDay(path) { const m=/^contacts\/(\d{4}-\d{2}-\d{2})\/[a-z0-9-]+\.json$/.exec(path); return m ? m[1] : null; }
 export function aggregate(paths, days, now = new Date(), contactPaths = []) {
@@ -74,6 +76,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
     const countries = {};
     const urls = Object.fromEntries(Object.keys(URLS).map(slug=>[slug,0]));
     const devices = {desktop:0,mobile:0,tablet:0,unknown:0};
+    const sources = {search:0,direct:0,linkedin:0,internal:0,other:0,unknown:0};
     let legacyViews=0,firstCountryDay=null,firstRecordedDay=null;
     for (const path of paths) {
       const view = parseView(path);
@@ -87,6 +90,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
       urls[view.slug]++;
       countries[view.country]=(countries[view.country]||0)+1;
       devices[view.device]++;
+      sources[view.source]++;
       if (view.legacy) legacyViews++;
     }
     const enqDaily = Object.fromEntries(range.map(day=>[day,0]));
@@ -107,6 +111,7 @@ export function aggregate(paths, days, now = new Date(), contactPaths = []) {
       urls:Object.entries(urls).map(([slug,views])=>({slug,path:URLS[slug].path,views})).sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path)),
       enquiries:{total:enqTotal,previous:enqPrevious,daily:range.map(day=>({day,count:enqDaily[day]}))},
       devices:Object.entries(devices).map(([category,views])=>({category,views})),
+      sources:Object.entries(sources).map(([source,views])=>({source,views})),
       geography:{knownViews:total-(countries.ZZ||0),unknownViews:countries.ZZ||0,legacyViews,firstCountryDay},
       history:{firstRecordedDay},
       comparison:{total:previousTotal,complete,changePercent:complete && previousTotal>0 ? (total-previousTotal)/previousTotal*100 : null,

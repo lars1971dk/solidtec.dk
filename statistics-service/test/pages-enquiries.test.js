@@ -44,3 +44,17 @@ test('enquiry counted only after delivery; failure and excluded IPs not counted;
  r=res();await contactHandler({...base,count:async()=>{throw new Error('blob')}})(post(),r);assert.equal(r.code,200);
  r=res();await contactHandler(base)({...post(),body:{...body,website:'spam'}},r);assert.equal(n,1);
 });
+test('traffic source is parsed, validated and aggregated',async()=>{
+ const p=parseView('views/2026-10-13/solidtec/da/DK/desktop/plc-programmering/s-search/a.json');
+ assert.equal(p.slug,'plc-programmering');assert.equal(p.source,'search');
+ assert.equal(parseView('views/2026-10-13/solidtec/da/DK/desktop/plc-programmering/a.json').source,'unknown');
+ assert.equal(parseView('views/2026-10-13/solidtec/da/DK/desktop/plc-programmering/s-evil/a.json').source,'unknown');
+ const r=aggregate(['views/2026-10-13/solidtec/da/DK/desktop/plc-programmering/s-search/a.json','views/2026-10-13/solidtec/da/DK/desktop/plc-programmering/s-linkedin/b.json','views/2026-10-13/solidtec/da/DK/desktop/c.json'],7,now);
+ const s=Object.fromEntries(r.sites[0].sources.map(x=>[x.source,x.views]));
+ assert.deepEqual([s.search,s.linkedin,s.unknown,s.direct],[1,1,1,0]);
+ const calls=[];const h=viewHandler({write:async(...a)=>calls.push(a),settings:async()=>({}),exclude:async()=>false});
+ const res={setHeader(){},status(){return this},end(){},send(){}};
+ await h({method:'GET',query:{site:'solidtec',path:'plc-programmering',src:'search'},headers:{}},res);
+ await h({method:'GET',query:{site:'solidtec',path:'plc-programmering',src:'http://x'},headers:{}},res);
+ assert.equal(calls[0][5],'search');assert.equal(calls[1][5],null);
+});
