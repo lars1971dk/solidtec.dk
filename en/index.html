@@ -182,7 +182,9 @@ header{
 .hero h1 em{font-style:normal;color:var(--petrol)}
 .hero .label{color:var(--petrol)}
 .hero .lede{font-size:18.5px;color:var(--steel);max-width:58ch}
-.trust-line{margin:34px auto 0;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:56px;max-width:960px}
+.trust-line{margin:34px auto 0;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:24px;max-width:960px}
+@media(min-width:1000px){.trust-item b,.trust-item span{white-space:nowrap}}
+@media(max-width:999px){.trust-line{grid-template-columns:repeat(2,auto);gap:18px 56px}}
 .trust-item b{font-family:"Manrope",sans-serif;font-size:18px;font-weight:800;display:block;line-height:1.25;color:var(--amber-dark)}
 .trust-item span{font-size:12.5px;color:var(--steel)}
 .hero-fig{position:relative}
@@ -512,7 +514,7 @@ footer b{color:#fff;font-weight:600}
   .hero-ctas{gap:10px}
   .hero-ctas .btn{width:100%;text-align:center;padding:15px 20px}
   .hero .btn-ghost{margin:0}
-  .trust-line{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;padding-top:18px;text-align:center}
+  .trust-line{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px;padding-top:18px;text-align:center}
   .trust-item b{font-size:16px}
   .trust-item span{font-size:11.5px;line-height:1.35;display:block}
   .hero-fig{margin-top:34px}
@@ -559,7 +561,6 @@ footer b{color:#fff;font-weight:600}
   section[id],#kontakt{scroll-margin-top:76px}
   .shot-annotated img{aspect-ratio:4/3}
   .trust-line{grid-template-columns:1fr 1fr;gap:12px 10px}
-  .trust-line .trust-item:last-child{grid-column:1 / -1}
   .gallery .shot{aspect-ratio:4/3}
   .om-fact{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 18px}
   .om-fact .v{text-align:left}
@@ -633,7 +634,8 @@ footer b{color:#fff;font-weight:600}
       </div>
       <div class="trust-line">
         <div class="trust-item"><b>20 years of experience</b><span>founded in Herning, Denmark, in 2003</span></div>
-        <div class="trust-item"><b>PLC&nbsp;·&nbsp;HMI · SCADA&nbsp;·&nbsp;.NET</b><span>software development as our core discipline</span></div>
+        <div class="trust-item"><b>PLC &amp; SCADA</b><span>software development at our core</span></div>
+        <div class="trust-item"><b>C# · VB.NET</b><span>custom Windows software</span></div>
         <div class="trust-item"><b>Multiple industries</b><span>solutions across sectors</span></div>
       </div>
     </div>
