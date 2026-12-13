@@ -587,6 +587,14 @@ footer b{color:#fff;font-weight:600}
   .lang{justify-content:center;padding:10px 0 2px}
   .lang a{font-size:14px;padding:6px 8px}
 }
+
+/* Dedicated landing pages: simple links */
+.seo-service-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:-5px 0 34px}
+.seo-service-links a{display:block;background:#fff;border:1px solid var(--petrol-line);border-radius:10px;padding:17px 20px;text-decoration:none;color:var(--black);transition:border-color .15s,transform .15s}
+.seo-service-links a:hover,.seo-service-links a:focus-visible{border-color:var(--petrol);transform:translateY(-2px)}
+.seo-service-links strong{display:block;font-family:"Manrope",sans-serif;font-weight:700;margin-bottom:3px}
+.seo-service-links span{display:block;color:#4b565d;font-size:13px;line-height:1.5}
+@media(max-width:600px){.seo-service-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -692,6 +700,11 @@ footer b{color:#fff;font-weight:600}
       <span class="label">Services</span>
       <h2>Two core services with one shared goal: a more efficient production</h2>
       <p>Our expertise is PLC and SCADA software development. We use it for two things: automating your processes and turning your production data into a decision-making tool.</p>
+    </div>
+
+    <div class="seo-service-links" aria-label="Specialised automation services">
+      <a href="/en/freelance-plc-programmer/"><strong>Freelance PLC programmer →</strong><span>Extra capacity and experience for projects and tasks</span></a>
+      <a href="/en/beckhoff-twincat/"><strong>Beckhoff TwinCAT →</strong><span>PLC software for machines and plants in TwinCAT</span></a>
     </div>
 
     <figure class="flow-band reveal">
