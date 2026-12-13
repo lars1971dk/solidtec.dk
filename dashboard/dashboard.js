@@ -192,6 +192,8 @@ function render(){
 
  $('pages').replaceChildren();
 
+ const SRC={search:'Søgemaskiner',direct:'Direkte',linkedin:'LinkedIn',internal:'Intern navigation',other:'Andre hjemmesider',unknown:'Ukendt (før kildemåling)'};
+ $('sources').replaceChildren();for(const entry of (site.sources||[]).filter(u=>u.views>0)){const row=element('tr');row.append(element('td',SRC[entry.source]||entry.source),element('td',percent(entry.views,site.total)),element('td',format.format(entry.views)));$('sources').append(row)}
  $('urls').replaceChildren();for(const entry of (site.urls||[]).filter(u=>u.views>0)){const row=element('tr');row.append(element('td',entry.path),element('td',percent(entry.views,site.total)),element('td',format.format(entry.views)));$('urls').append(row);}
  for(const page of site.pages){const row=element('tr');row.append(element('td',pageNames[page.page]||page.page),element('td',percent(page.views,site.total)),element('td',format.format(page.views)));$('pages').append(row);}
 
@@ -248,6 +250,7 @@ function exportCSV(){
  for(const entry of site.pages)rows.push([site.name,'Side',pageNames[entry.page]||entry.page,entry.views]);
 
  for(const entry of site.urls||[])rows.push([site.name,'URL',entry.path,entry.views]);
+ for(const entry of site.sources||[])rows.push([site.name,'Kilde',entry.source,entry.views]);
  for(const entry of site.enquiries?.daily||[])rows.push([site.name,'Henvendelser pr. dag',entry.day,entry.count]);
  for(const entry of site.countries||[])rows.push([site.name,'Land',countryName(entry.code),entry.views]);
 

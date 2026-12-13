@@ -2,8 +2,8 @@ import { put, list, del } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 import { dayKey, dayRange } from './core.js';
 
-export async function record(site,page,country='ZZ',device='unknown',slug=null) {
-  const path = 'views/' + dayKey() + '/' + site + '/' + page + '/' + country + '/' + device + '/' + (slug ? slug + '/' : '') + randomUUID() + '.json';
+export async function record(site,page,country='ZZ',device='unknown',slug=null,source=null) {
+  const path = 'views/' + dayKey() + '/' + site + '/' + page + '/' + country + '/' + device + '/' + (slug ? slug + '/' : '') + (slug && source ? 's-' + source + '/' : '') + randomUUID() + '.json';
   // Independent immutable count entries prevent lost updates from concurrent requests.
   // The random object key is generated on the server and never sent to the visitor.
   await put(path, '{"views":1}', { access:'private', addRandomSuffix:false, contentType:'application/json' });
