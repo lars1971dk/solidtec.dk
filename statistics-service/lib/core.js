@@ -11,7 +11,9 @@ export const URLS = {
   'en-freelance-plc-programmer':{path:'/en/freelance-plc-programmer/',lang:'en'},'en-beckhoff-twincat':{path:'/en/beckhoff-twincat/',lang:'en'},
   'viden-plc-fejlfinding-guide':{path:'/viden/plc-fejlfinding-guide/',lang:'da'},
   'viden-siemens-s7-opgradering':{path:'/viden/siemens-s7-opgradering/',lang:'da'},
-  'viden-wincc-hmi-modernisering':{path:'/viden/wincc-hmi-modernisering/',lang:'da'}
+  'viden-wincc-hmi-modernisering':{path:'/viden/wincc-hmi-modernisering/',lang:'da'},
+  'softwareudvikling':{path:'/softwareudvikling/',lang:'da'},
+  'viden-skraeddersyet-produktionssoftware':{path:'/viden/skraeddersyet-produktionssoftware/',lang:'da'}
 };
 export const validSlug = slug => typeof slug === 'string' && Object.hasOwn(URLS, slug);
 export const legacySlug = page => page === 'en' ? 'home-en' : 'home-da';

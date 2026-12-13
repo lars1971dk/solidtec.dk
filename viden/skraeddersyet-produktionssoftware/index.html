@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case: Skræddersyet produktionssoftware i C# og VB.NET | SOLIDTEC</title>
+<meta name="description" content="Fire Windows-programmer til produktionen: Excel-ordreimport til SQL, DXF til G-code, PDF til BMP-strimler og sikker filkopiering. Udviklet i .NET med C# og VB.NET.">
+<link rel="canonical" href="https://solidtec.dk/viden/skraeddersyet-produktionssoftware/">
+<meta property="og:type" content="article"><meta property="og:title" content="Case: Skræddersyet produktionssoftware i C# og VB.NET">
+<meta property="og:description" content="Fire Windows-programmer til produktionen: Excel-ordreimport til SQL, DXF til G-code, PDF til BMP-strimler og sikker filkopiering. Udviklet i .NET med C# og VB.NET.">
+<meta property="og:url" content="https://solidtec.dk/viden/skraeddersyet-produktionssoftware/">
+<meta property="og:image" content="https://solidtec.dk/viden/skraeddersyet-produktionssoftware/img/orderhandler-produktionsjob.webp">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Case: Skræddersyet produktionssoftware i C# og VB.NET","inLanguage":"da","image":["https://solidtec.dk/viden/skraeddersyet-produktionssoftware/img/orderhandler-produktionsjob.webp","https://solidtec.dk/viden/skraeddersyet-produktionssoftware/img/visual-studio-kode.webp"],"author":{"@type":"Organization","name":"SOLIDTEC ApS"},"publisher":{"@type":"Organization","name":"SOLIDTEC ApS","url":"https://solidtec.dk/"},"mainEntityOfPage":"https://solidtec.dk/viden/skraeddersyet-produktionssoftware/","datePublished":"2026-12-13"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{font-family:Inter,Arial,sans-serif;color:#0d0e10;background:#f4f5f6}*{box-sizing:border-box}body{margin:0;line-height:1.72}main,footer>div{max-width:960px;margin:auto;padding:22px}main{padding-top:40px;padding-bottom:70px}h1{font-family:Manrope,Inter,sans-serif;font-size:clamp(32px,5vw,48px);line-height:1.2;letter-spacing:-.02em}h2{font-family:Manrope,Inter,sans-serif;margin-top:46px;line-height:1.25}h3{margin:26px 0 6px}a{color:#14655f}.kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#14655f}.lead{font-size:19px;color:#34464a}.note{background:#e3eeec;padding:18px 22px;border-left:4px solid #14655f}.cta{display:inline-block;background:#14655f;color:white;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700}
+.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:22px 0}.overview li{background:#fff;border:1px solid #cfe0dd;border-radius:10px;padding:16px 18px}.overview b{display:block;font-family:Manrope,Inter,sans-serif}.overview span{font-size:15px;color:#4b565d}
+.project{background:#fff;border:1px solid #dee1e4;border-radius:12px;padding:6px 26px 26px;margin:26px 0}.project h2{margin-top:22px}.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;background:#eef4f3;border:1px solid #cfe0dd;border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;color:#0e4f4a}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 6px}.shots.one{grid-template-columns:1fr}figure{margin:0}figure a{display:block;border:1px solid #dee1e4;border-radius:8px;overflow:hidden;background:#fff}figure img{display:block;width:100%;height:auto}figcaption{font-size:13px;color:#5b666c;margin-top:6px;line-height:1.5}
+.facts{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}.facts td{border-top:1px solid #eceff1;padding:8px 10px 8px 0;vertical-align:top}.facts td:first-child{color:#5b666c;width:34%}
+footer{background:#0d0e10;color:#eee}footer a{color:#9be0d4}footer a,.contact a{display:inline-block;padding:9px 0;min-height:44px}footer a{min-height:0;padding:12px 0}
+@media(max-width:700px){.overview,.shots{grid-template-columns:1fr}.project{padding:4px 16px 18px}.facts td:first-child{width:42%}}</style>
+<link rel="stylesheet" href="/assets/site-header.css?v=1">
+<script src="/assets/site-header.js?v=1" defer></script>
+</head>
+<body><header class="site-header">
+  <div class="sh-wrap">
+    <a class="sh-brand" href="/" aria-label="SOLIDTEC Automation Services, forside">
+      <img class="sh-logo" src="/assets/logo.png" width="396" height="92" alt="SOLIDTEC Automation Services">
+    </a>
+    <button class="sh-menu-btn" type="button" aria-expanded="false" aria-controls="sh-panel">Menu</button>
+    <div class="sh-panel" id="sh-panel">
+      <nav class="sh-main" aria-label="Hovedmenu">
+        <ul>
+          <li><a href="/#ydelser">Ydelser</a></li>
+          <li><a href="/#arbejde">Vores arbejde</a></li>
+          <li><a href="/#metode">Processen</a></li>
+          <li><a href="/#om">Om os</a></li>
+        </ul>
+      </nav>
+      <div class="sh-actions">
+        <div class="sh-lang" aria-label="Sprog"><a href="/viden/skraeddersyet-produktionssoftware/" class="on" aria-current="true" lang="da">DA</a><span>|</span><a href="/en/" lang="en" hreflang="en">EN</a></div>
+        <a class="sh-phone" href="tel:+4570273700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg> +45 70 27 37 00</a>
+        <a class="sh-cta" href="/#kontakt">Book en konsultation</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<p class="kicker">Case · Softwareudvikling til produktion</p>
+<h1>Skræddersyet produktionssoftware: fire Windows-programmer fra ordre til maskine</h1>
+<p class="lead">Ikke alle opgaver i produktionen løses i PLC'en. Ordrer skal hentes fra Excel, tegninger skal omsættes til maskinkode, og produktionsfiler skal klargøres og flyttes sikkert. Her viser vi fire Windows-programmer, som SOLIDTEC har udviklet i .NET med C# og VB.NET til netop den slags opgaver.</p>
+
+<ul class="overview" aria-label="De fire programmer">
+<li><b>OrderHandler</b><span>Importerer Excel-ordrer til produktionsdatabasen og overdrager job til PLC'en via ADS.</span></li>
+<li><b>GCodeHandler</b><span>Konverterer DXF-tegninger til G-code og gemmer NC-filer i maskinens format.</span></li>
+<li><b>HSAHandler</b><span>Opdeler produktions-PDF'er i monokrome BMP-strimler med fast pixelmål.</span></li>
+<li><b>PrintHandler</b><span>Kopierer produktionsfiler sikkert fra en indbakke til maskinens arbejdsmappe.</span></li>
+</ul>
+
+<p>Programmerne er bygget efter samme principper: de overvåger hver sin indgående mappe, behandler filerne automatisk, bevarer altid originalen og viser status, tællere og en live aktivitetslog. De melder livstegn til en fælles SQL Server-database, så hvert program kan advare, hvis et af de andre ikke svarer.</p>
+
+<section class="project" aria-labelledby="p-order">
+<h2 id="p-order">OrderHandler: Excel-ordrer til produktionsdatabasen</h2>
+<p><span class="tag">Excel-import</span><span class="tag">SQL Server</span><span class="tag">Beckhoff ADS</span><span class="tag">Jobkø</span></p>
+<p>OrderHandler overvåger mappen Orders_In og importerer ordrefiler (.xlsx, .xls, .xlsm og .xlsb) til produktionsdatabasen. Hver ordrelinje valideres mod otte faste kolonner: materialenummer, ordre, materialebeskrivelse, startdato, antal, enhed, sekvensnummer og komponentantal. Ugyldige filer kopieres til en fejlmappe sammen med en fejlbeskrivelse, mens gyldige ordrer oprettes som én databasepost pr. stk.</p>
+<p>Programmet sikrer, at identisk filindhold kun importeres én gang pr. database, også efter genstart og omdøbning. Under <em>Produktionsjob</em> afvikles job i ankomstrækkefølge, og et job med fejl holder køen tilbage. <em>Statistik</em> kan eksporteres til Excel. I Setup kan både SQL-forbindelsen og ADS-forbindelsen til PLC'en testes, herunder PLC-variabler og joboverdragelse, uden at programmet skriver til styringen.</p>
+<div class="shots">
+<figure><a href="img/orderhandler-produktionsjob.webp"><img src="img/orderhandler-produktionsjob.webp" width="1600" height="907" alt="OrderHandler: fanen Produktionsjob med aktive og afsluttede job, afviklingstid og programstatus for de øvrige handlere" loading="lazy" decoding="async"></a><figcaption>Produktionsjob med afsluttede job og afviklingstid. Kundedata er sløret.</figcaption></figure>
+<figure><a href="img/orderhandler-om.webp"><img src="img/orderhandler-om.webp" width="1600" height="890" alt="OrderHandler: fanen Om med beskrivelse af brug, inputformat og fejlhåndtering" loading="lazy" decoding="async"></a><figcaption>Indbygget beskrivelse af inputformat og fejlhåndtering.</figcaption></figure>
+</div>
+</section>
+
+<section class="project" aria-labelledby="p-gcode">
+<h2 id="p-gcode">GCodeHandler: DXF-tegninger til G-code</h2>
+<p><span class="tag">DXF</span><span class="tag">G-code / NC</span><span class="tag">CAD/CAM</span></p>
+<p>GCodeHandler overvåger Gcode_Incoming og konverterer DXF-filer til NC-filer i maskinens eget G-code-format. Konturerne læses fra laget DXF, og arbejdsområdet fra laget RAMME. Programmet understøtter LINE, POLYLINE, LWPOLYLINE, ARC, CIRCLE og SPLINE.</p>
+<p>Ud over den automatiske overvågning kan en enkelt tegning åbnes manuelt, så tegning og konturer kan undersøges, før G-code genereres og NC-filen gemmes. Ikke-DXF-filer ignoreres, og originalen ændres aldrig.</p>
+<table class="facts"><tbody>
+<tr><td>Filformat</td><td>DXF (ASCII-gruppekodeformat)</td></tr>
+<tr><td>Geometrilag</td><td>DXF (konturer) og RAMME (arbejdsområde)</td></tr>
+<tr><td>Output</td><td>G-code i maskinformat, gemt som .NC</td></tr>
+</tbody></table>
+<div class="shots">
+<figure><a href="img/gcodehandler-status.webp"><img src="img/gcodehandler-status.webp" width="1173" height="689" alt="GCodeHandler: statusfanen med tællere for indkommende, afventende, behandlede og fejlede filer samt aktivitetslog" loading="lazy" decoding="async"></a><figcaption>Status med tællere og live aktivitetslog.</figcaption></figure>
+<figure><a href="img/gcodehandler-om.webp"><img src="img/gcodehandler-om.webp" width="1166" height="708" alt="GCodeHandler: fanen Om med krav til DXF-input" loading="lazy" decoding="async"></a><figcaption>Krav til DXF-input fremgår direkte i programmet.</figcaption></figure>
+</div>
+</section>
+
+<section class="project" aria-labelledby="p-hsa">
+<h2 id="p-hsa">HSAHandler: PDF til BMP-strimler med præcise mål</h2>
+<p><span class="tag">PDF-rendering</span><span class="tag">Billedbehandling</span><span class="tag">1-bit BMP</span></p>
+<p>HSAHandler omdanner produktions-PDF'er til monokrome BMP-strimler og en tilhørende tekstfil. Hver PDF skal have præcis én side med en højde på 1.600 mm (±0,1 mm). Siden opdeles fra venstre mod højre i stykker på 203,2 mm, og hver strimmel indeholder hele sidens højde.</p>
+<p>Output har altid samme pixelmål, så maskinen kan bruge filerne direkte. Konverteringen til 1 bit sker med Floyd–Steinberg-dithering og en kalibreret vandret skalering.</p>
+<table class="facts"><tbody>
+<tr><td>Input</td><td>PDF med 1 side, sidehøjde 1.600 mm</td></tr>
+<tr><td>Output</td><td>Monokrom BMP, 1 bit pr. pixel, 4687 × 37795 pixels</td></tr>
+<tr><td>Strimmelbredde</td><td>203,2 mm, fra venstre mod højre</td></tr>
+<tr><td>1-bit-konvertering</td><td>Floyd–Steinberg-dithering med fast tærskel</td></tr>
+</tbody></table>
+<div class="shots">
+<figure><a href="img/hsahandler-status.webp"><img src="img/hsahandler-status.webp" width="1170" height="683" alt="HSAHandler: statusfanen med tællere og aktivitetslog" loading="lazy" decoding="async"></a><figcaption>Status med oprydning af behandlede filer.</figcaption></figure>
+<figure><a href="img/hsahandler-om.webp"><img src="img/hsahandler-om.webp" width="1600" height="901" alt="HSAHandler: fanen Om med krav til indgående dokument og output" loading="lazy" decoding="async"></a><figcaption>Krav til PDF-input og specifikation af output.</figcaption></figure>
+</div>
+</section>
+
+<section class="project" aria-labelledby="p-print">
+<h2 id="p-print">PrintHandler: sikker kopiering af produktionsfiler</h2>
+<p><span class="tag">Filovervågning</span><span class="tag">Driftssikkerhed</span></p>
+<p>PrintHandler overvåger Print_Incoming og kopierer nye eller ændrede filer til Print_Files. Opgaven er enkel, men den skal være driftssikker, og fejl skal være synlige for operatøren.</p>
+<div class="shots one">
+<figure><a href="img/printhandler-status.webp"><img src="img/printhandler-status.webp" width="1230" height="701" alt="PrintHandler: statusfanen med tællere og aktivitetslog" loading="lazy" decoding="async"></a><figcaption>Samme statusbillede og log som de øvrige programmer.</figcaption></figure>
+</div>
+</section>
+
+<h2>Fælles fundament i alle fire programmer</h2>
+<p>Programmerne deler en fælles opbygning, så de er nemme at drive og vedligeholde:</p>
+<ul>
+<li><strong>Automatisk overvågning</strong> af indgående mapper, med valgfri start sammen med Windows og en forsinkelse på 0–60 sekunder.</li>
+<li><strong>Originalen bevares altid.</strong> Fejlbehæftede filer flyttes til en FAILED-mappe med beskrivelse, som kan åbnes direkte fra programmet.</li>
+<li><strong>SQL-heartbeat</strong>, der viser, om de andre programmer er aktive, med valgfri TLS-kryptering af forbindelsen.</li>
+<li><strong>Setup</strong>, der gemmes som JSON og kan eksporteres og indlæses, samt forbindelsestest med tidsgrænse, inden indstillingerne tages i brug.</li>
+<li><strong>Licensstyring</strong> med prøveperiode, årsabonnement eller permanent licens. Licensen er bundet til den enkelte pc.</li>
+<li><strong>Brugervejledning i programmet</strong> under fanen Om, så krav til input og fejlhåndtering altid er tilgængelige.</li>
+</ul>
+
+<h2>Udviklet i Visual Studio med C# og VB.NET</h2>
+<p>Programmerne er udviklet i Visual Studio som WPF-applikationer på .NET. Brugerfladen er opbygget i XAML, og logikken er skrevet i VB.NET og C# med asynkron behandling, så brugerfladen forbliver responsiv, mens filer behandles. Programmerne udgives som selvstændige Windows-installationer (win-x64), og dele af funktionaliteten er dækket af separate testprojekter.</p>
+<div class="shots one">
+<figure><a href="img/visual-studio-kode.webp"><img src="img/visual-studio-kode.webp" width="1600" height="810" alt="Visual Studio med VB.NET-kode fra GCodeHandler: timere, SQL-heartbeat og indlæsning af setup" loading="lazy" decoding="async"></a><figcaption>Udsnit af GCodeHandler i Visual Studio: timere, SQL-heartbeat og indlæsning af setup.</figcaption></figure>
+</div>
+
+<h2>Har I en lignende opgave?</h2>
+<p>Hvis jeres produktion stadig flytter filer manuelt, taster ordrer ind eller mangler et bindeled mellem ERP, tegninger og PLC, kan et lille, robust Windows-program ofte løse det. Læs mere om <a href="/softwareudvikling/">softwareudvikling til produktion</a>, eller se hvordan vi arbejder med <a href="/beckhoff-twincat/">Beckhoff TwinCAT</a> og <a href="/plc-programmering/">PLC-programmering</a>.</p>
+<p><a class="cta" href="/#kontakt">Beskriv jeres softwareopgave</a></p>
+</main>
+<footer><div>SOLIDTEC ApS · Herning · <a href="mailto:info@solidtec.dk">info@solidtec.dk</a> · +45 70 27 37 00 · <a href="/">Til forsiden</a></div></footer>
+<img src="https://solidtecdk-statistics-service.vercel.app/api/view?site=solidtec&amp;page=da&amp;path=viden-skraeddersyet-produktionssoftware" width="1" height="1" alt="" aria-hidden="true" crossorigin="anonymous" referrerpolicy="no-referrer" style="position:absolute;pointer-events:none">
+</body></html>
